@@ -149,7 +149,11 @@ jobs:
           fi
 
           echo "Downloading OpenWrt SDK: $BASE/$SDK_FILE"
-          wget -q "$BASE/$SDK_FILE" -O "$SDK_FILE"
+          # Retried: on 2026-12-07 all three 23.05.5 jobs got a server error
+          # (wget exit 8) at the same second while the file was fine elsewhere.
+          wget -nv --tries=5 --waitretry=20 --retry-connrefused \
+            --retry-on-http-error=429,500,502,503,504 \
+            "$BASE/$SDK_FILE" -O "$SDK_FILE"
           tar -xf "$SDK_FILE"
           rm -f "$SDK_FILE"
           mv openwrt-sdk-* sdk

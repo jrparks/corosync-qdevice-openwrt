@@ -16,6 +16,7 @@ This suite enables running a lightweight quorum arbitrator directly on your Open
 - **Lean Arbitrator Only**: Builds the standalone **Corosync QNetd 3.0.5** daemon plus the NSS/NSPR runtime it links against.
 - **TLS Client Authentication**: QNetd uses NSS certificates. `pvecm qdevice setup` issues signed cluster certificates.
 - **Certificate Signing Without OpenSSL**: `corosync-qnetd-certutil` is a POSIX `sh` port of upstream's 3.0.5 script (upstream requires `bash`). It signs cluster certificates with NSS `certutil` only, so no OpenSSL is needed on the router. It supports upstream's options: `-i`, `-s`, `-I` (add another CA and server certificate for hybrid PKI), `-C` (CA nickname), `-S` (server nickname), `-g` (key size), `-k` (key type), and `-q` (paramset, such as a curve or ML-DSA set for post-quantum keys). The CA is created with basicConstraints (CA=true), as upstream does.
+- **CVE-2026-137818 Patched**: Package release 2 (`3.0.5-r2` / `3.0.5-2`) carries upstream commit [`422ae553`](https://github.com/corosync/corosync-qdevice/commit/422ae5533f3388966627e0bb0d9bdec5650ed567) ("qdevice: Harden message processing"), the same fix Debian ships in 3.0.5-3 and 3.0.3-2+deb13u1. QNetd parses messages from the network, so upgrade release 1 packages. The patch lives in `package/corosync/corosync-qnetd/patches/` and can be dropped once upstream tags a release that includes it.
 - **Proxmox VE 7 / 8 / 9 Ready**: Works with `pvecm qdevice setup` once the `corosync-qdevice` package is installed on every Proxmox node (see the Proxmox VE Quorum Setup section).
 - **Automated OpenWrt Setup**: Provides `corosync-qnetd-setup` to initialize the NSS certificate database, generate cryptographic signatures, configure UCI firewall rules, and symlink Dropbear SFTP server paths.
 - **Zero-Footprint Procd Integration**: Native OpenWrt `procd` service scripts with automatic respawn, clean process supervision, and log redirection.
@@ -41,7 +42,7 @@ This suite enables running a lightweight quorum arbitrator directly on your Open
 
 The `mediatek-filogic` target (`aarch64_cortex-a53`) is built and compiled in both formats, but it has not been tested on real hardware.
 
-Release file names include the architecture. For example, `.apk` files look like `corosync-qnetd-3.0.5-r1_aarch64_cortex-a53.apk`, and `.ipk` files look like `corosync-qnetd_3.0.5-1_aarch64_cortex-a53.ipk`.
+Release file names include the architecture. For example, `.apk` files look like `corosync-qnetd-3.0.5-r2_aarch64_cortex-a53.apk`, and `.ipk` files look like `corosync-qnetd_3.0.5-2_aarch64_cortex-a53.ipk`.
 
 ---
 
